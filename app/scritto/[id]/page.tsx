@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
+import { getTale } from "@/api/controllers/tales-db";
 import Breadcrumb from "@/Components/Breadcrumb/Breadcrumb";
 import Footer from "@/Components/Footer/Footer";
 import Menu from "@/Components/Manu/Menu";
-import { getTale } from "@/api/controllers/tales-db";
 import { stripHtml } from "@/utils/html-text";
 
 type TaleDetail = {
@@ -128,7 +129,11 @@ export default async function ScrittoPage({
       <main className="mx-auto w-full max-w-[980px] px-6 pb-14 pt-10 sm:px-10 sm:pt-14">
         <Breadcrumb currentTitle={title} />
         <article className="bg-white p-6 sm:p-10">
-          <img
+          <Image
+            unoptimized
+            width={1200}
+            height={800}
+            style={{ height: "auto" }}
             src={coverImageUrl}
             alt={title}
             className="block w-full rounded-[10px] border border-zinc-300 object-cover"

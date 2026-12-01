@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+
+import { createUser } from "@/api/controllers/user-db";
 import {
   errorResponse,
   internalErrorResponse,
 } from "@/app/api/lib/error-response";
-
-import { createUser } from "@/api/controllers/user-db";
 import { CreateUserSchema } from "@/schemas/user";
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
@@ -25,7 +25,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       return errorResponse(400, "MALFORMED_JSON", "Malformed JSON body");
     }
 
-    if (rawBody === null || Array.isArray(rawBody) || typeof rawBody !== "object") {
+    if (
+      rawBody === null ||
+      Array.isArray(rawBody) ||
+      typeof rawBody !== "object"
+    ) {
       return errorResponse(
         400,
         "INVALID_REQUEST_BODY",

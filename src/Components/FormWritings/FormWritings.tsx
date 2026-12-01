@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { CheckIcon, PhotoIcon } from "@heroicons/react/24/outline";
 import { Editor } from "@hugerte/hugerte-react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+import FullPageLoader from "@/Components/FullPageLoader/FullPageLoader";
 import type { TaleImage } from "@/schemas/tales";
 import { TALE_FORM_KEYS } from "@/schemas/tales";
-import { CheckIcon, PhotoIcon } from "@heroicons/react/24/outline";
-import FullPageLoader from "@/Components/FullPageLoader/FullPageLoader";
 
 type CoverImage = TaleImage;
 
@@ -33,7 +35,6 @@ export default function FormWritings({
   const [titolo, setTitolo] = useState("");
   const [tipo, setTipo] = useState("Poesia");
   const [contenuto, setContenuto] = useState("");
-  const [coverImage, setCoverImage] = useState<CoverImage | undefined>();
   const [copertinaName, setCopertinaName] = useState("");
   const [coverPreview, setCoverPreview] = useState<string | undefined>();
   const prevObjectUrlRef = useRef<string | null>(null);
@@ -73,7 +74,6 @@ export default function FormWritings({
         setPublished(
           typeof data.published === "boolean" ? data.published : true
         );
-        setCoverImage(data.CoverImage);
         setCopertinaName(data.CoverImage?.name ?? "");
         setCoverPreview(data.CoverImage?.url ?? undefined);
       } catch {
@@ -156,7 +156,6 @@ export default function FormWritings({
           setTitolo("");
           setTipo("Poesia");
           setContenuto("");
-          setCoverImage(undefined);
           setCopertinaName("");
           if (prevObjectUrlRef.current) {
             try {
@@ -203,8 +202,8 @@ export default function FormWritings({
           id="tipo"
           name="tipo"
           value={tipo}
-          onChange={(e) => setTipo(e.target.value)}
           className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-zinc-800 focus:border-zinc-500 focus:outline-none"
+          onChange={(e) => setTipo(e.target.value)}
         >
           <option>Poesia</option>
           <option>Racconto breve</option>
@@ -223,8 +222,8 @@ export default function FormWritings({
           name="titolo"
           type="text"
           value={titolo}
-          onChange={(e) => setTitolo(e.target.value)}
           className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-zinc-800 focus:border-zinc-500 focus:outline-none"
+          onChange={(e) => setTitolo(e.target.value)}
         />
       </div>
       <div>
@@ -236,10 +235,6 @@ export default function FormWritings({
         </label>
         <div className="mt-1 overflow-hidden rounded border border-zinc-300">
           <Editor
-            id="contenuto"
-            textareaName="contenuto"
-            value={contenuto}
-            onEditorChange={(value) => setContenuto(value)}
             init={{
               height: 320,
               menubar: false,
@@ -249,9 +244,13 @@ export default function FormWritings({
               toolbar:
                 "undo redo | styles | bold italic | bullist numlist | link | code",
             }}
+            id="contenuto"
+            textareaName="contenuto"
+            value={contenuto}
+            onEditorChange={(value) => setContenuto(value)}
           />
         </div>
-        <input type="hidden" name="contenuto" value={contenuto} readOnly />
+        <input readOnly type="hidden" name="contenuto" value={contenuto} />
         <div className="mt-4">
           <div className="flex items-center justify-between">
             <label className="inline-flex items-center cursor-pointer gap-3">
@@ -263,17 +262,17 @@ export default function FormWritings({
                 name={TALE_FORM_KEYS.published}
                 type="checkbox"
                 checked={published}
-                onChange={(e) => setPublished(e.target.checked)}
                 className="sr-only peer"
+                onChange={(e) => setPublished(e.target.checked)}
               />
 
               <div
+                aria-hidden
                 className={`relative w-12 h-6 rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${
                   published
                     ? "bg-gradient-to-br from-emerald-500 to-emerald-600"
                     : "bg-gradient-to-br from-zinc-200 to-zinc-300"
                 }`}
-                aria-hidden
               >
                 <span
                   className={`absolute left-0.5 top-0.5 inline-block h-5 w-5 rounded-full bg-white shadow transform transition-transform duration-200 ease-in-out ${
@@ -284,10 +283,10 @@ export default function FormWritings({
             </label>
 
             <input
+              readOnly
               type="hidden"
               name={TALE_FORM_KEYS.published}
               value={String(published)}
-              readOnly
             />
           </div>
         </div>
@@ -329,7 +328,6 @@ export default function FormWritings({
 
           <div className="mt-2 flex items-center gap-4 justify-between">
             <label
-              htmlFor="copertina"
               className="
         group
         inline-flex
@@ -354,6 +352,7 @@ export default function FormWritings({
         active:translate-y-0
         active:scale-95
       "
+              htmlFor="copertina"
             >
               <span
                 className="
@@ -379,7 +378,10 @@ export default function FormWritings({
             </label>
 
             {coverPreview ? (
-              <img
+              <Image
+                unoptimized
+                width={96}
+                height={64}
                 src={coverPreview}
                 alt="Anteprima copertina"
                 className="h-16 w-24 rounded object-cover border border-zinc-200"
@@ -423,8 +425,6 @@ export default function FormWritings({
 
         <div className="flex justify-end mt-24">
           <button
-            type="submit"
-            disabled={loading || loadingData}
             className="
         group
         inline-flex
@@ -454,6 +454,8 @@ export default function FormWritings({
         disabled:hover:translate-y-0
         disabled:hover:shadow-sm
       "
+            type="submit"
+            disabled={loading || loadingData}
           >
             <span
               className="

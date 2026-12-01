@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getTales } from "@/api/controllers/tales-db";
-
-const SITE_URL = "https://ildiariodistorto.vercel.app";
+import { SITE_URL } from "@/config/site";
 
 // La sitemap viene rigenerata al massimo ogni ora,
 // così i nuovi scritti compaiono senza rifare il deploy.
@@ -18,8 +17,16 @@ type SitemapTale = {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE_URL}/i-miei-scritti`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/privacy-policy`, changeFrequency: "yearly", priority: 0.2 },
+    {
+      url: `${SITE_URL}/i-miei-scritti`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/privacy-policy`,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
   ];
 
@@ -28,7 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return staticPages;
   }
 
-  const talePages: MetadataRoute.Sitemap = (response.data as unknown as SitemapTale[])
+  const talePages: MetadataRoute.Sitemap = (
+    response.data as unknown as SitemapTale[]
+  )
     .filter((tale) => tale.published === true)
     .map((tale) => {
       const id = tale.id ?? tale._id?.toString() ?? "";

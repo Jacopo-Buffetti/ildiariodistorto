@@ -1,7 +1,8 @@
 import Link from "next/link";
+
 import SketchFrame from "@/Components/SketchFrame/SketchFrame";
-import { stripHtml } from "@/utils/html-text";
 import { truncate } from "@/Helpers/helpers";
+import { stripHtml } from "@/utils/html-text";
 
 type HomeCard = {
   key: string;

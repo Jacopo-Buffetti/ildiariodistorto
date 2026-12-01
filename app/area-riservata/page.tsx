@@ -1,5 +1,6 @@
-import TableWritings from "@/Components/TableWritings/TableWritings";
 import { PlusIcon } from "@heroicons/react/24/outline";
+
+import TableWritings from "@/Components/TableWritings/TableWritings";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -10,7 +11,6 @@ export default function Dashboard() {
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-zinc-800">I MIEI SCRITTI</h1>
         <a
-          href="/area-riservata/aggiungi"
           className="
     group
     inline-flex
@@ -32,6 +32,7 @@ export default function Dashboard() {
     active:scale-95
     no-underline
   "
+          href="/area-riservata/aggiungi"
         >
           <div
             className="

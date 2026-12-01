@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 import connectDB from "@/api/lib/connect-db";
-import {ReorderItem, Tale, TaleDocument} from "@/api/Models/Tales";
+import { ReorderItem, Tale, TaleDocument } from "@/api/Models/Tales";
 import { stringToObjectId } from "@/utils/server-utils";
 
 interface Filter {
@@ -21,7 +21,7 @@ export async function getTales(filter: Filter = {}) {
     const sortOrder = filter.sort === "desc" ? -1 : 1;
     const sortBy = filter.sortBy ?? "order";
     const tales = await Tale.find()
-        .sort({ [sortBy]: sortOrder })
+      .sort({ [sortBy]: sortOrder })
       .skip(skip)
       .limit(limit)
       .lean({ virtuals: true })
@@ -173,7 +173,9 @@ export async function reorderTales(updates: ReorderItem[]) {
   } catch (error) {
     return {
       error:
-        error instanceof Error ? { message: error.message, name: error.name } : error,
+        error instanceof Error
+          ? { message: error.message, name: error.name }
+          : error,
     };
   }
 }

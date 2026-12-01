@@ -1,6 +1,9 @@
+import "./globals.css";
+
 import type { Metadata } from "next";
 import { Patrick_Hand, Poppins } from "next/font/google";
-import "./globals.css";
+
+import { SITE_URL } from "@/config/site";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -27,7 +30,7 @@ const patrickHand = Patrick_Hand({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ildiariodistorto.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Il Diario Distorto",
     template: "%s | Il Diario Distorto",
@@ -52,11 +55,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
+      suppressHydrationWarning
       lang="it"
       className={`${poppins.variable} ${poppinsItalic.variable} ${patrickHand.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body suppressHydrationWarning className="min-h-full flex flex-col">
         {children}
       </body>
     </html>

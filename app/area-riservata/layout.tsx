@@ -142,7 +142,6 @@ export default function AreaRiservataLayout({
 
         <nav className="flex flex-1 flex-col gap-2">
           <a
-            href="/area-riservata"
             className="
         group
         flex
@@ -165,6 +164,7 @@ export default function AreaRiservataLayout({
         hover:shadow-sm
         no-underline
       "
+            href="/area-riservata"
           >
             <span
               className="
@@ -190,7 +190,6 @@ export default function AreaRiservataLayout({
           </a>
 
           <a
-            href="/area-riservata/aggiungi"
             className="
         group
         flex
@@ -213,6 +212,7 @@ export default function AreaRiservataLayout({
         hover:shadow-sm
         no-underline
       "
+            href="/area-riservata/aggiungi"
           >
             <span
               className="
@@ -240,7 +240,6 @@ export default function AreaRiservataLayout({
 
         <div className="mt-auto border-t border-zinc-200 pt-5">
           <a
-            href="/login"
             className="
         group
         flex
@@ -261,6 +260,7 @@ export default function AreaRiservataLayout({
         hover:text-red-700
         no-underline
       "
+            href="/login"
           >
             <span
               className="

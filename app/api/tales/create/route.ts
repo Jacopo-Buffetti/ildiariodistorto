@@ -1,12 +1,13 @@
+import { put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
+
+import { createTale } from "@/api/controllers/tales-db";
 import getLevel from "@/app/api/auth/authByLevel";
 import {
   errorResponse,
   internalErrorResponse,
 } from "@/app/api/lib/error-response";
-import { createTale } from "@/api/controllers/tales-db";
 import { CreateTaleRequestSchema } from "@/schemas/tales";
-import { put } from "@vercel/blob";
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {

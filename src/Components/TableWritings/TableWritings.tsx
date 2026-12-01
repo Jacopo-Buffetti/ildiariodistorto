@@ -1,24 +1,14 @@
 "use client";
 
 import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type CSSProperties,
-} from "react";
-import { useRouter } from "next/navigation";
-
-import {
   closestCenter,
   DndContext,
+  type DragEndEvent,
   KeyboardSensor,
   PointerSensor,
   useSensor,
   useSensors,
-  type DragEndEvent,
 } from "@dnd-kit/core";
-
 import {
   arrayMove,
   SortableContext,
@@ -26,14 +16,20 @@ import {
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-
 import { CSS } from "@dnd-kit/utilities";
-
 import {
   PencilIcon,
   Squares2X2Icon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
+import { useRouter } from "next/navigation";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 import ConfirmDeleteModal from "@/Components/ConfirmDeleteModal/ConfirmDeleteModal";
 import FullPageLoader from "@/Components/FullPageLoader/FullPageLoader";
@@ -126,7 +122,6 @@ function SortableRow({
           <button
             {...attributes}
             {...listeners}
-            type="button"
             className="
     group
     flex items-center justify-center
@@ -147,6 +142,7 @@ function SortableRow({
     active:cursor-grabbing
     active:scale-95
   "
+            type="button"
             style={{ touchAction: "none" }}
           >
             <Squares2X2Icon className="h-5 w-5 transition-transform group-hover:scale-110" />
@@ -174,7 +170,6 @@ function SortableRow({
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-2">
             <button
-              type="button"
               className="
       group
       flex h-9 w-9 items-center justify-center
@@ -195,6 +190,7 @@ function SortableRow({
       disabled:opacity-50
       cursor-pointer
     "
+              type="button"
               title="Modifica"
               aria-label={`Modifica ${writing.title || "scritto"}`}
               disabled={isWorking}
@@ -214,7 +210,6 @@ function SortableRow({
             </button>
 
             <button
-              type="button"
               className="
       group
       flex h-9 w-9 items-center justify-center
@@ -235,6 +230,7 @@ function SortableRow({
       disabled:opacity-50
       cursor-pointer
     "
+              type="button"
               title="Elimina"
               aria-label={`Elimina ${writing.title || "scritto"}`}
               disabled={isWorking}
@@ -305,45 +301,54 @@ export default function TableWritings() {
       .filter((writing): writing is TaleWithRowId => Boolean(writing));
   }, [itemsOrder, mappedWritings]);
 
-  const loadWritings = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const response = await fetch(
-        "/api/tales?page=1&limit=100&sort=order&sortBy=asc",
-        {
-          method: "GET",
-          credentials: "include",
-        }
-      );
-
-      const data = (await response.json()) as TalesResponse;
-
-      if (!response.ok || data.error) {
-        setError("Impossibile caricare gli scritti");
-        return;
-      }
-
-      const loadedWritings = Array.isArray(data.data) ? data.data : [];
-
-      setWritings(loadedWritings);
-
-      setItemsOrder(
-        loadedWritings
-          .map((writing) => writing.id ?? writing._id ?? "")
-          .filter(Boolean)
-      );
-    } catch {
-      setError("Errore di rete durante il caricamento");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    async function loadWritings() {
+      try {
+        const response = await fetch(
+          "/api/tales?page=1&limit=100&sort=order&sortBy=asc",
+          {
+            method: "GET",
+            credentials: "include",
+            signal,
+          }
+        );
+
+        const data = (await response.json()) as TalesResponse;
+
+        if (signal.aborted) return;
+
+        if (!response.ok || data.error) {
+          setError("Impossibile caricare gli scritti");
+          return;
+        }
+
+        const loadedWritings = Array.isArray(data.data) ? data.data : [];
+
+        setWritings(loadedWritings);
+
+        setItemsOrder(
+          loadedWritings
+            .map((writing) => writing.id ?? writing._id ?? "")
+            .filter(Boolean)
+        );
+      } catch {
+        if (!signal.aborted) {
+          setError("Errore di rete durante il caricamento");
+        }
+      } finally {
+        if (!signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
     void loadWritings();
-  }, [loadWritings]);
+
+    return () => controller.abort();
+  }, []);
 
   const handleEdit = useCallback(
     (writing: TaleWithRowId) => {

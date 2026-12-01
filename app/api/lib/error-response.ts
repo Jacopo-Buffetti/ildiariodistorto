@@ -21,7 +21,9 @@ export function errorResponse(
   return NextResponse.json(payload, { status });
 }
 
-export function internalErrorResponse(err: unknown): NextResponse<ApiErrorContract> {
+export function internalErrorResponse(
+  err: unknown
+): NextResponse<ApiErrorContract> {
   const reason = err instanceof Error ? err.message : "Non-Error thrown";
   return errorResponse(500, "INTERNAL_ERROR", "Unexpected server error", {
     reason,

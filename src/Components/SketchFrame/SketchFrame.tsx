@@ -86,7 +86,7 @@ export default function SketchFrame({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [variant]);
 
   const contentPadding = variant === "circle" ? "p-1" : "p-2";
   const svgLayerClass =

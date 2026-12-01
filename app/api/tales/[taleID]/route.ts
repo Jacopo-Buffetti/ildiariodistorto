@@ -1,13 +1,13 @@
+import { del, put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
 
 import { deleteTale, getTale, updateTale } from "@/api/controllers/tales-db";
-import { CreateTaleRequestSchema } from "@/schemas/tales";
 import getLevel from "@/app/api/auth/authByLevel";
 import {
   errorResponse,
   internalErrorResponse,
 } from "@/app/api/lib/error-response";
-import { del, put } from "@vercel/blob";
+import { CreateTaleRequestSchema } from "@/schemas/tales";
 
 export async function GET(
   _req: NextRequest,

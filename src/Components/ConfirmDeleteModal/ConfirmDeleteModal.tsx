@@ -55,17 +55,17 @@ export default function ConfirmDeleteModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             type="button"
-            onClick={onCancel}
             disabled={loading}
             className="rounded border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-100 disabled:opacity-50"
+            onClick={onCancel}
           >
             Annulla
           </button>
           <button
             type="button"
-            onClick={onConfirm}
             disabled={loading}
             className="rounded bg-red-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600 disabled:opacity-50"
+            onClick={onConfirm}
           >
             Cancella
           </button>

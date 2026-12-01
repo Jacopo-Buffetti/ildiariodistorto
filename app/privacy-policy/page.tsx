@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
+
 import Footer from "@/Components/Footer/Footer";
 import Menu from "@/Components/Manu/Menu";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  alternates: { canonical: "/privacy-policy" },
+};
 
 export default function PrivacyPolicy() {
   const h1Style = {

@@ -1,10 +1,18 @@
-import Menu from "@/Components/Manu/Menu";
+import mongoose from "mongoose";
+import type { Metadata } from "next";
+
+import { getTales } from "@/api/controllers/tales-db";
 import Footer from "@/Components/Footer/Footer";
 import HomeLatestWritings from "@/Components/HomeLatestWritings/HomeLatestWritings";
-import PageHero from "@/Components/PageHero/PageHero";
 import HomeQuoteBox from "@/Components/HomeQuoteBox/HomeQuoteBox";
-import mongoose from "mongoose";
-import { getTales } from "@/api/controllers/tales-db";
+import Menu from "@/Components/Manu/Menu";
+import PageHero from "@/Components/PageHero/PageHero";
+
+export const metadata: Metadata = {
+  title: "I miei scritti",
+  description: "Racconti, poesie e riflessioni de Il Diario Distorto.",
+  alternates: { canonical: "/i-miei-scritti" },
+};
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
