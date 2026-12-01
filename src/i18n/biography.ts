@@ -1,0 +1,28 @@
+export const biography = {
+  es: [
+    "Soy Capricornio, aunque no sé si eso realmente diga algo de mí. Tal vez solo que veo montañas interiores que nadie más ve, y que tengo esa terquedad que no nace de la fuerza, sino de la inseguridad.",
+    "Escribir, para mí, no es un pasatiempo. Es una forma de no sucumbir a lo que llevo dentro.",
+    "Mi mente es un lugar retorcido donde los pensamientos se mueven como sombras: a veces susurran, a veces gritan. Hay días en los que siento que soy un laberinto construido con mis propias fragilidades, y la pluma es el único hilo que puedo seguir para no perderme del todo.",
+    "Las palabras son el refugio en el que me escondo cuando afuera hay demasiado ruido. Son la cobija con la que me cubro hasta la cara, esperando que el mundo no encuentre la manera de entrar. Y, sin embargo, paradójicamente, también son la forma en que elijo mostrarme: fragmentos de mí que dejo caer sobre la página, tal vez para aliviar un poco el peso, tal vez para sentirme menos solo.",
+    "Escribo lo que no logro decir.",
+    "Escribo lo que me asusta.",
+    "Escribo lo que queda suspendido entre lo que soy y lo que temo ser.",
+    "Los poemas, los relatos y las reflexiones que encontrarás aquí no nacen de la luz, sino de grietas a las que la luz tarda en llegar. Son intentos torpes de entender por qué algunas heridas nunca sanan del todo, o por qué ciertos recuerdos siguen tocando a la puerta incluso cuando los encierras bajo llave.",
+    "Este espacio no es un altar ni una vitrina. Es un lugar apartado, como una habitación sin ventanas, donde por fin puedo quitarme las máscaras que llevo durante el día. Si decides entrar, hazlo con pasos suaves: aquí cada palabra es un fragmento de piel.",
+    "Tal vez, al leer, descubras una parte oscura de ti que habías olvidado. O tal vez sigas de largo. En ambos casos, ten presente que cada línea es una confesión, un pedazo de un caos que llevo años intentando poner en orden sin lograrlo del todo.",
+    "Escribir, para mí, es esto: una lucha silenciosa para no dejar de sentir.",
+  ],
+  en: [
+    "I am a Capricorn, though I do not know whether that really says anything about me. Perhaps only that I see mountains within myself that no one else sees, and that I have a stubbornness born not of strength, but of insecurity.",
+    "Writing, for me, is not a hobby. It is a way of not succumbing to what I carry inside.",
+    "My mind is a twisted place where thoughts move like shadows: sometimes they whisper, sometimes they scream. Some days I feel like a labyrinth built from my own vulnerabilities, and the pen is the only thread I can follow to keep from losing myself entirely.",
+    "Words are the shelter I hide in when the world outside grows too loud. They are the blanket I pull over my face, hoping the world will find no way in. And yet, paradoxically, they are also how I choose to reveal myself: shards of me that I let fall onto the page, perhaps to lighten the weight, perhaps to feel less alone.",
+    "I write what I cannot say.",
+    "I write what frightens me.",
+    "I write what hangs suspended between who I am and who I fear I might be.",
+    "The poems, stories and reflections you will find here are not born of light, but of cracks where light is slow to arrive. They are clumsy attempts to understand why some wounds never fully heal, or why certain memories keep knocking even when you lock them away.",
+    "This space is neither an altar nor a showcase. It is a secluded place, like a room without windows, where I can finally take off the masks I wear during the day. If you decide to enter, tread lightly: here, every word is a fragment of skin.",
+    "Perhaps, as you read, you will discover a dark part of yourself that you had forgotten. Or perhaps you will move on. Either way, know that every line is a confession, a piece of a chaos I have spent years trying to put in order without ever quite succeeding.",
+    "Writing, for me, is this: a silent struggle to never stop feeling.",
+  ],
+};

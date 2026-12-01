@@ -1,54 +1,64 @@
 import type { MetadataRoute } from "next";
 
-import { getTales } from "@/api/controllers/tales-db";
 import { SITE_URL } from "@/config/site";
+import {
+  alternatives,
+  type Locale,
+  locales,
+  type PublicPage,
+  publicPath,
+} from "@/i18n/public";
+import { availableLanguages, getPublicTales } from "@/i18n/public-db";
 
-// La sitemap viene rigenerata al massimo ogni ora,
-// così i nuovi scritti compaiono senza rifare il deploy.
 export const revalidate = 3600;
-
-type SitemapTale = {
-  _id?: { toString(): string } | string;
-  id?: string;
-  published?: boolean;
-  updatedAt?: Date | string;
-};
-
+function absoluteAlternatives(
+  page: PublicPage,
+  available: readonly Locale[] = locales,
+  id?: string
+) {
+  return Object.fromEntries(
+    Object.entries(alternatives(page, available, id)).map(([language, url]) => [
+      language,
+      `${SITE_URL}${url}`,
+    ])
+  );
+}
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
-    {
-      url: `${SITE_URL}/i-miei-scritti`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/privacy-policy`,
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-    { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
-  ];
-
-  const response = await getTales({ limit: 1000 });
-  if ("error" in response) {
-    return staticPages;
-  }
-
-  const talePages: MetadataRoute.Sitemap = (
-    response.data as unknown as SitemapTale[]
-  )
-    .filter((tale) => tale.published === true)
-    .map((tale) => {
-      const id = tale.id ?? tale._id?.toString() ?? "";
-      return {
-        url: `${SITE_URL}/scritto/${id}`,
-        lastModified: tale.updatedAt ? new Date(tale.updatedAt) : undefined,
+  const pages = ["home", "writings", "privacy", "terms"] as const;
+  const staticPages: MetadataRoute.Sitemap = locales.flatMap((locale) =>
+    pages.map((page) => ({
+      url: `${SITE_URL}${publicPath(locale, page)}`,
+      alternates: { languages: absoluteAlternatives(page) },
+      changeFrequency:
+        page === "writings"
+          ? ("weekly" as const)
+          : page === "home"
+            ? ("monthly" as const)
+            : ("yearly" as const),
+      priority: page === "home" ? 1 : page === "writings" ? 0.9 : 0.2,
+    }))
+  );
+  try {
+    const tales = await getPublicTales();
+    const talePages: MetadataRoute.Sitemap = tales.flatMap((tale) => {
+      const id = tale._id.toString();
+      const available = availableLanguages(tale);
+      return available.map((locale) => ({
+        url: `${SITE_URL}${publicPath(locale, "writing", id)}`,
+        alternates: {
+          languages: absoluteAlternatives("writing", available, id),
+        },
+        lastModified:
+          locale === "it" && tale.updatedAt
+            ? new Date(tale.updatedAt)
+            : undefined,
         changeFrequency: "monthly" as const,
         priority: 0.8,
-      };
-    })
-    .filter((page) => !page.url.endsWith("/scritto/"));
-
-  return [...staticPages, ...talePages];
+      }));
+    });
+    return [...staticPages, ...talePages];
+  } catch (error) {
+    console.error("Sitemap: could not read writings", error);
+    return staticPages;
+  }
 }

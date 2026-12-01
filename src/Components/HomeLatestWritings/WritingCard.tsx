@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import SketchFrame from "@/Components/SketchFrame/SketchFrame";
 import { truncate } from "@/Helpers/helpers";
+import { type Locale, publicPath } from "@/i18n/public";
 import { stripHtml } from "@/utils/html-text";
 
 type HomeCard = {
@@ -12,10 +13,16 @@ type HomeCard = {
   titleText: string;
 };
 
-export default function WritingCard({ card }: { card: HomeCard }) {
+export default function WritingCard({
+  card,
+  locale = "it",
+}: {
+  card: HomeCard;
+  locale?: Locale;
+}) {
   return (
     <Link
-      href={`/scritto/${card.taleId}`}
+      href={publicPath(locale, "writing", card.taleId)}
       className="block h-full no-underline"
     >
       <SketchFrame className="h-full w-full">
