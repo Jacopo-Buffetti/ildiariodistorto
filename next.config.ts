@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       "/ChiSono/:path*",
       "/Scritti/:path*",
       "/AggiungiScritto/:path*",
+      "/es/:path*",
+      "/en/:path*",
     ];
 
     return paths.map((source) => ({

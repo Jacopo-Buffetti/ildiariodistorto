@@ -21,7 +21,11 @@ export async function getTales(filter: Filter = {}) {
     const sortOrder = filter.sort === "desc" ? -1 : 1;
     const sortBy = filter.sortBy ?? "order";
     const tales = await Tale.find()
-      .sort({ [sortBy]: sortOrder })
+      .sort(
+        sortBy === "order"
+          ? { order: sortOrder, _id: -1 }
+          : { [sortBy]: sortOrder }
+      )
       .skip(skip)
       .limit(limit)
       .lean({ virtuals: true })

@@ -1,19 +1,28 @@
 import Link from "next/link";
 
+import { type Locale, messages, publicPath } from "@/i18n/public";
+
 type BreadcrumbProps = {
   currentTitle: string;
+  locale?: Locale;
 };
 
-export default function Breadcrumb({ currentTitle }: BreadcrumbProps) {
+export default function Breadcrumb({
+  currentTitle,
+  locale = "it",
+}: BreadcrumbProps) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-zinc-600">
+    <nav
+      aria-label={messages[locale].breadcrumb}
+      className="mb-6 text-sm text-zinc-600"
+    >
       <ol className="flex flex-wrap items-center gap-2">
         <li>
           <Link
-            href="/i-miei-scritti"
+            href={publicPath(locale, "writings")}
             className="transition hover:text-zinc-900 hover:underline"
           >
-            I miei scritti
+            {messages[locale].writings}
           </Link>
         </li>
         <li aria-hidden="true" className="text-zinc-400">

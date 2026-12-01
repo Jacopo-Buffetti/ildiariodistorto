@@ -1,9 +1,9 @@
 "use client";
-
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import SketchFrame from "@/Components/SketchFrame/SketchFrame";
 import Spinner from "@/Components/Spinner/Spinner";
+import { type Locale, messages } from "@/i18n/public";
 
 import WritingCard from "./WritingCard";
 
@@ -18,6 +18,7 @@ type HomeCard = {
 
 interface HomeLatestWritingsProps {
   homeCards: HomeCard[];
+  locale?: Locale;
 }
 
 const FILTER_CHANGE_EVENT = "writings-filter-change";
@@ -41,7 +42,9 @@ function readServerFilter() {
 
 export default function HomeLatestWritings({
   homeCards,
+  locale = "it",
 }: HomeLatestWritingsProps) {
+  const m = messages[locale];
   const filterType = useSyncExternalStore(
     subscribeToFilter,
     readFilter,
@@ -86,7 +89,7 @@ export default function HomeLatestWritings({
           id="ultimi-scritti"
           className="blockquote text-4xl font-semibold uppercase tracking-[0.18em] text-zinc-800"
         >
-          Grovigli di parole
+          {m.heading}
         </h2>
         <div className="mx-auto mt-4 h-[2px] w-20 bg-zinc-400" />
       </header>
@@ -101,7 +104,7 @@ export default function HomeLatestWritings({
                     htmlFor="filter-type"
                     className="mb-2 text-sm text-zinc-600"
                   >
-                    Tipo
+                    {m.type}
                   </label>
                   <select
                     id="filter-type"
@@ -120,10 +123,12 @@ export default function HomeLatestWritings({
                       }
                     }}
                   >
-                    <option value="">Tutti i tipi</option>
-                    <option value="Pensiero">Pensiero</option>
-                    <option value="Poesia">Poesia</option>
-                    <option value="Racconto breve">Racconto breve</option>
+                    <option value="">{m.all}</option>
+                    <option value="Pensiero">{m.categories.Pensiero}</option>
+                    <option value="Poesia">{m.categories.Poesia}</option>
+                    <option value="Racconto breve">
+                      {m.categories["Racconto breve"]}
+                    </option>
                   </select>
                 </div>
 
@@ -132,13 +137,13 @@ export default function HomeLatestWritings({
                     htmlFor="search-title"
                     className="mb-2 text-sm text-zinc-600"
                   >
-                    Titolo
+                    {m.title}
                   </label>
                   <input
                     id="search-title"
                     type="search"
                     value={query}
-                    placeholder="Cerca titolo (min 3 lettere)"
+                    placeholder={m.search}
                     className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-700"
                     onChange={(e) => setQuery(e.target.value)}
                   />
@@ -148,7 +153,7 @@ export default function HomeLatestWritings({
 
             <div className="mt-3 text-center text-sm text-zinc-500">
               {query.trim().length > 0 && query.trim().length < 3 ? (
-                <span>Digita almeno 3 lettere per avviare la ricerca</span>
+                <span>{m.searchHint}</span>
               ) : null}
             </div>
           </div>
@@ -158,16 +163,16 @@ export default function HomeLatestWritings({
       <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-fr">
         {loading && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-white/60">
-            <Spinner size={48} />
+            <Spinner size={48} message={m.busy} />
           </div>
         )}
         {filteredCards.length > 0 ? (
           filteredCards.map((card) => (
-            <WritingCard key={card.key} card={card} />
+            <WritingCard key={card.key} card={card} locale={locale} />
           ))
         ) : (
           <p className="mt-6 text-center text-sm text-zinc-500 w-full col-span-full">
-            Nessuno scritto disponibile.
+            {m.empty}
           </p>
         )}
       </div>

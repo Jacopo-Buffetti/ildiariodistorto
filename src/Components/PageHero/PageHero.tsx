@@ -1,4 +1,5 @@
-export default function PageHero() {
+import { type Locale, messages } from "@/i18n/public";
+export default function PageHero({ locale = "it" }: { locale?: Locale } = {}) {
   return (
     <div
       style={{
@@ -8,7 +9,7 @@ export default function PageHero() {
     >
       <div className="absolute inset-0 bg-black/25" />
       <h1 className="blockquote relative z-10 px-6 text-center text-3xl text-white md:text-5xl">
-        Dove finiscono i silenzi, iniziano le parole che ci salvano
+        {messages[locale].hero}
       </h1>
     </div>
   );

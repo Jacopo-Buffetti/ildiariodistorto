@@ -1,9 +1,12 @@
 "use client";
-
 import { useEffect, useRef } from "react";
 import rough from "roughjs";
 
-export default function HomeQuoteBox() {
+import { type Locale, messages } from "@/i18n/public";
+
+export default function HomeQuoteBox({
+  locale = "it",
+}: { locale?: Locale } = {}) {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -68,9 +71,7 @@ export default function HomeQuoteBox() {
         />
         <blockquote className="blockquote home-quote-box">
           <span className="home-quote-mark home-quote-mark-left">“</span>
-          <p className="home-quote-text">
-            Scrivere è dare forma a ciò che altrimenti resterebbe silenzio.
-          </p>
+          <p className="home-quote-text">{messages[locale].quote}</p>
           <span className="home-quote-mark home-quote-mark-right">”</span>
         </blockquote>
       </div>
